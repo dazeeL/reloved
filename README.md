@@ -59,8 +59,13 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
 
+<<<<<<< HEAD
 
 # RE:LOVED - Sistem Jual Beli Barang Bekas Berbasis Website
+=======
+```markdown
+# re:loved — C2C Preloved Marketplace
+>>>>>>> 5fb4c178a70011d01dbb429c994c632c591514cd
 
 Platform *marketplace* berbasis website untuk jual-beli barang bekas layak pakai (*preloved*) lintas kategori dengan fitur *Condition Grading*, kalkulasi diskon otomatis dari harga baru, dan sistem aktivasi toko terpadu (*Unified Dual-Role Account*).
 
