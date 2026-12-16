@@ -1,23 +1,14 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* [Simple, fast routing engine](https://laravel.com/docs/routing).
+* [Powerful dependency injection container](https://laravel.com/docs/container).
+* Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+* Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+* Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+* [Robust background job processing](https://laravel.com/docs/queues).
+* [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
@@ -33,14 +24,14 @@ We would like to extend our thanks to the following sponsors for funding Laravel
 
 ### Premium Partners
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+* **[Vehikl](https://vehikl.com)**
+* **[Tighten Co.](https://tighten.co)**
+* **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+* **[64 Robots](https://64robots.com)**
+* **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+* **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+* **[Redberry](https://redberry.international/laravel-development)**
+* **[Active Logic](https://activelogic.com)**
 
 ## Contributing
 
@@ -52,35 +43,33 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 ## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](https://www.google.com/search?q=mailto%3Ataylor%40laravel.com). All security vulnerabilities will be promptly addressed.
 
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-
-<<<<<<< HEAD
+---
 
 # RE:LOVED - Sistem Jual Beli Barang Bekas Berbasis Website
-=======
-```markdown
-# re:loved — C2C Preloved Marketplace
->>>>>>> 5fb4c178a70011d01dbb429c994c632c591514cd
 
-Platform *marketplace* berbasis website untuk jual-beli barang bekas layak pakai (*preloved*) lintas kategori dengan fitur *Condition Grading*, kalkulasi diskon otomatis dari harga baru, dan sistem aktivasi toko terpadu (*Unified Dual-Role Account*).
+Platform *marketplace* berbasis website untuk jual-beli barang bekas layak pakai (*preloved*) lintas kategori dengan fitur **Guest Browsing**, **Condition Grading**, **Wishlist (Love)**, **1-of-1 Preloved Cart**, **Nego Harga**, kalkulasi diskon otomatis dari harga baru, dan sistem aktivasi **Toko Saya** terpadu (*Unified Dual-Role Account*).
 
 ---
 
 ## 🛠️ Tech Stack
-* **Backend:** PHP 8.x, Laravel 12, Laravel Sanctum (Bearer Token)
-* **Database:** MySQL
+
+* **Backend:** PHP >= 8.2, Laravel 12, Laravel Sanctum (*Bearer Token*)
+* **Database:** MySQL (XAMPP / Laragon)
 * **Frontend:** HTML5, Laravel Blade, Tailwind CSS, JavaScript (`Fetch API` & `FormData`)
 * **Asset Bundler:** Vite
 
 ---
 
 ## 📋 Prasyarat Sistem
+
 Pastikan perangkatmu sudah terpasang:
+
 * PHP >= 8.2 & Composer
 * Node.js & NPM
 * MySQL / Laragon / XAMPP
@@ -90,11 +79,12 @@ Pastikan perangkatmu sudah terpasang:
 ## 🚀 Cara Instalasi & Menjalankan di Lokal
 
 1. **Clone repositori ini**
-   ```bash
-   git clone https://github.com/username-kamu/nama-repo-kamu.git
-   cd nama-repo-kamu
+```bash
+git clone https://github.com/username-kamu/nama-repo-kamu.git
+cd nama-repo-kamu
 
 ```
+
 
 2. **Install dependensi PHP & JavaScript**
 ```bash
@@ -105,15 +95,18 @@ npm install
 
 
 3. **Konfigurasi file `.env**`
-Salin dan ubah file `.env.example` menjadi `.env`, lalu sesuaikan pengaturan database MySQL kamu:
+Salin dan ubah file `.env.example` menjadi `.env`, lalu buat database baru bernama `reloved_db` di phpMyAdmin:
 ```bash
 cp .env.example .env
 
 ```
 
 
-Buka `.env` dan ubah bagian database:
+Buka `.env` dan sesuaikan pengaturan database MySQL kamu:
 ```env
+APP_NAME="re:loved"
+APP_URL=http://127.0.0.1:8000
+
 DB_CONNECTION=
 DB_HOST=
 DB_PORT=
@@ -148,8 +141,15 @@ npm run dev
 
 ```
 
+
+
+
+Akses aplikasi melalui browser di **`[http://127.0.0.1:8000](http://127.0.0.1:8000)`**.
+
+---
+
 ## 📄 Dokumentasi Proyek
 
 | Dokumen | File | Cakupan Isi |
-| :--- | :--- | :--- |
-| **Product Requirements Document (PRD)** | **[`PRD.md`](./PRD.md)** | Ringkasan eksekutif, alur arsitektur sistem, spesifikasi fungsional, keamanan Sanctum, desain database MySQL, kontrak REST API, dan skenario pengujian **re:loved**. |
+| --- | --- | --- |
+| **Product Requirements Document (PRD)** | **[`PRD.md`](https://www.google.com/search?q=./PRD.md)** | Ringkasan eksekutif, alur arsitektur sistem, spesifikasi fungsional, keamanan Sanctum, desain database MySQL, kontrak REST API, dan skenario pengujian **re:loved**. |
