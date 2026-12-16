@@ -1,6 +1,3 @@
-## 📄 Dokumentasi Proyek
-* **[Product Requirements Document (PRD.md)](./PRD.md)** — Spesifikasi lengkap arsitektur sistem, alur REST API, skema database MySQL, dan skenario pengujian **re:loved**.
-
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -60,3 +57,120 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+Benar sekali! **README.md** adalah "buku panduan teknis" yang muncul pertama kali saat orang membuka repositori GitHub kamu.
+
+Jika **PRD.md** menjelaskan *apa* yang dibangun dan *mengapa* (fitur, alur bisnis, database, skenario uji), maka **README.md** berisi *bagaimana* cara menginstal, mengatur, dan menjalankan kode tersebut di komputer lain.
+
+### Isi Standar `README.md` untuk Proyek Laravel:
+
+1. **Nama & Deskripsi Singkat Proyek:** Penjelasan 1–2 kalimat tentang **re:loved** beserta tautan ke file `PRD.md`.
+2. **Fitur Utama & Tech Stack:** Daftar ringkas teknologi yang dipakai (PHP 8, Laravel 12, MySQL, Sanctum, Blade, Tailwind CSS, Vite).
+3. **Prasyarat Sistem (*Prerequisites*):** Versi minimal PHP, Composer, Node.js/NPM, dan MySQL yang dibutuhkan.
+4. **Panduan Instalasi & Menjalankan Proyek (*Step-by-Step*):**
+* `git clone ...`
+* `composer install` dan `npm install`
+* Salin `.env.example` menjadi `.env` dan atur nama database MySQL
+* `php artisan key:generate`
+* `php artisan migrate` (dan `--seed` jika ada)
+* `php artisan storage:link` (wajib untuk foto produk re:loved)
+* Jalankan dua terminal: `php artisan serve` dan `npm run dev`
+
+
+5. **Daftar Endpoint API Penting (Opsional/Ringkas):** Contoh URL yang bisa langsung dites.
+
+---
+
+### Contoh Kode `README.md` Siap Pakai untuk **re:loved**
+
+Kamu bisa langsung menyalin kode di bawah ini ke dalam file **`README.md`** milikmu (menggantikan tulisan bawaan Laravel):
+
+```markdown
+# re:loved — C2C Preloved Marketplace
+
+Platform *marketplace* berbasis website untuk jual-beli barang bekas layak pakai (*preloved*) lintas kategori dengan fitur *Condition Grading*, kalkulasi diskon otomatis dari harga baru, dan sistem aktivasi toko terpadu (*Unified Dual-Role Account*).
+
+---
+
+## 🛠️ Tech Stack
+* **Backend:** PHP 8.x, Laravel 12, Laravel Sanctum (Bearer Token)
+* **Database:** MySQL
+* **Frontend:** HTML5, Laravel Blade, Tailwind CSS, JavaScript (`Fetch API` & `FormData`)
+* **Asset Bundler:** Vite
+
+---
+
+## 📋 Prasyarat Sistem
+Pastikan perangkatmu sudah terpasang:
+* PHP >= 8.2 & Composer
+* Node.js & NPM
+* MySQL / Laragon / XAMPP
+
+---
+
+## 🚀 Cara Instalasi & Menjalankan di Lokal
+
+1. **Clone repositori ini**
+   ```bash
+   git clone [https://github.com/username-kamu/nama-repo-kamu.git](https://github.com/username-kamu/nama-repo-kamu.git)
+   cd nama-repo-kamu
+
+```
+
+2. **Install dependensi PHP & JavaScript**
+```bash
+composer install
+npm install
+
+```
+
+
+3. **Konfigurasi file `.env**`
+Salin file `.env.example` menjadi `.env`, lalu sesuaikan pengaturan database MySQL kamu:
+```bash
+cp .env.example .env
+
+```
+
+
+Buka `.env` dan ubah bagian database:
+```env
+DB_CONNECTION=
+DB_HOST=
+DB_PORT=
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
+
+```
+
+
+4. **Generate App Key, Migrasi Database & Storage Link**
+```bash
+php artisan key:generate
+php artisan migrate
+php artisan storage:link
+
+```
+
+
+5. **Jalankan Server Aplikasi**
+Buka **2 terminal** secara bersamaan di folder proyek:
+* **Terminal 1 (Backend Laravel):**
+```bash
+php artisan serve
+
+```
+
+
+* **Terminal 2 (Compiler Tailwind & JS Vite):**
+```bash
+npm run dev
+
+```
+
+## 📄 Dokumentasi Proyek
+
+| Dokumen | File | Cakupan Isi |
+| :--- | :--- | :--- |
+| **Product Requirements Document (PRD)** | **[`PRD.md`](./PRD.md)** | Ringkasan eksekutif, alur arsitektur sistem, spesifikasi fungsional, keamanan Sanctum, desain database MySQL, kontrak REST API, dan skenario pengujian **re:loved**. |
