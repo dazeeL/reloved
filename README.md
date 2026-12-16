@@ -58,35 +58,9 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-Benar sekali! **README.md** adalah "buku panduan teknis" yang muncul pertama kali saat orang membuka repositori GitHub kamu.
-
-Jika **PRD.md** menjelaskan *apa* yang dibangun dan *mengapa* (fitur, alur bisnis, database, skenario uji), maka **README.md** berisi *bagaimana* cara menginstal, mengatur, dan menjalankan kode tersebut di komputer lain.
-
-### Isi Standar `README.md` untuk Proyek Laravel:
-
-1. **Nama & Deskripsi Singkat Proyek:** Penjelasan 1–2 kalimat tentang **re:loved** beserta tautan ke file `PRD.md`.
-2. **Fitur Utama & Tech Stack:** Daftar ringkas teknologi yang dipakai (PHP 8, Laravel 12, MySQL, Sanctum, Blade, Tailwind CSS, Vite).
-3. **Prasyarat Sistem (*Prerequisites*):** Versi minimal PHP, Composer, Node.js/NPM, dan MySQL yang dibutuhkan.
-4. **Panduan Instalasi & Menjalankan Proyek (*Step-by-Step*):**
-* `git clone ...`
-* `composer install` dan `npm install`
-* Salin `.env.example` menjadi `.env` dan atur nama database MySQL
-* `php artisan key:generate`
-* `php artisan migrate` (dan `--seed` jika ada)
-* `php artisan storage:link` (wajib untuk foto produk re:loved)
-* Jalankan dua terminal: `php artisan serve` dan `npm run dev`
 
 
-5. **Daftar Endpoint API Penting (Opsional/Ringkas):** Contoh URL yang bisa langsung dites.
-
----
-
-### Contoh Kode `README.md` Siap Pakai untuk **re:loved**
-
-Kamu bisa langsung menyalin kode di bawah ini ke dalam file **`README.md`** milikmu (menggantikan tulisan bawaan Laravel):
-
-```markdown
-# re:loved — C2C Preloved Marketplace
+# RE:LOVED - Sistem Jual Beli Barang Bekas Berbasis Website
 
 Platform *marketplace* berbasis website untuk jual-beli barang bekas layak pakai (*preloved*) lintas kategori dengan fitur *Condition Grading*, kalkulasi diskon otomatis dari harga baru, dan sistem aktivasi toko terpadu (*Unified Dual-Role Account*).
 
@@ -112,7 +86,7 @@ Pastikan perangkatmu sudah terpasang:
 
 1. **Clone repositori ini**
    ```bash
-   git clone [https://github.com/username-kamu/nama-repo-kamu.git](https://github.com/username-kamu/nama-repo-kamu.git)
+   git clone https://github.com/username-kamu/nama-repo-kamu.git
    cd nama-repo-kamu
 
 ```
@@ -126,7 +100,7 @@ npm install
 
 
 3. **Konfigurasi file `.env**`
-Salin file `.env.example` menjadi `.env`, lalu sesuaikan pengaturan database MySQL kamu:
+Salin dan ubah file `.env.example` menjadi `.env`, lalu sesuaikan pengaturan database MySQL kamu:
 ```bash
 cp .env.example .env
 
