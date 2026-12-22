@@ -285,7 +285,7 @@
                                 <option value="Fashion">Fashion</option>
                                 <option value="Furnitur">Furnitur</option>
                                 <option value="Buku & ATK">Buku & ATK</option>
-                                <option value="Hobi & Olahraga">Hobi & Olahraga</option>
+                                <option value="Skincare & Make-up">Skincare & Make-up</option>
                             </select>
                             <span class="pointer-events-none absolute right-4 top-3.5 text-[#59171b] text-xs">▼</span>
                         </div>

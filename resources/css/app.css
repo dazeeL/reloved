@@ -9,3 +9,11 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+@theme {
+  --color-wine-dark: #330D17;
+  --color-burgundy: #65112B;
+  --color-dusty-rose: #B77B86;
+  --color-warm-cream: #F4EDE5;
+  --color-soft-ivory: #FAF6F1;
+  --color-muted-taupe: #7E6C6A;
+}
