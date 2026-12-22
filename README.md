@@ -1,12 +1,3 @@
-Oh, kalau `README.md` kamu sudah ada bagian **RE:LOVED** dan sudah terhubung ke **`PRD.md`**, kamu **tidak perlu bikin file `.md` baru** — cukup **rapikan `README.md` yang sekarang** saja:
-
-1. **Hapus bagian atas (`## About Laravel` sampai `## License`)** karena itu teks bawaan Laravel yang bikin README terlalu panjang ke bawah. Jadi langsung mulai dari judul **`# RE:LOVED - Sistem Jual Beli Barang Bekas Berbasis Website`**.
-2. **Perbarui langkah instalasi & tambah bagian Seeder + Demo Multi-Client** — di langkah 4 tambahkan `--seed` supaya database langsung terisi 5 penjual & 25 produk, dan di langkah 5 tambahkan opsi `--host=0.0.0.0 --port=8000` untuk demo akses banyak device dalam 1 Wi-Fi.
-3. **Pertahankan tabel Dokumentasi Proyek (`PRD.md`)** di bagian bawah supaya tetap rapi dan terhubung.
-
-Ini versi **`README.md`** yang sudah dirapikan, tinggal *copy-paste* menggantikan seluruh isi `README.md` kamu:
-
-```markdown
 # RE:LOVED - Sistem Jual Beli Barang Bekas Berbasis Website
 
 Platform *marketplace* berbasis website untuk jual-beli barang bekas layak pakai (*preloved*) lintas kategori dengan fitur **Guest Browsing**, **Condition Grading**, **Wishlist (Love)**, **1-of-1 Preloved Cart**, **Nego Harga**, kalkulasi diskon otomatis dari harga baru, dan sistem aktivasi **Toko Saya** terpadu (*Unified Dual-Role Account*).
