@@ -36,7 +36,6 @@ Pastikan perangkatmu sudah terpasang:
 ```bash
 composer install
 npm install
-
 ```
 
 
@@ -72,7 +71,6 @@ php artisan storage:link
 ```
 
 
-*(Seeder otomatis mengisi 5 akun penjual & 25 produk lintas 5 kategori.)*
 5. **Jalankan Server Aplikasi**
 Buka **2 terminal** secara bersamaan di folder proyek:
 * **Terminal 1 (Backend Laravel):**
@@ -107,7 +105,7 @@ Akses aplikasi melalui browser di **`http://127.0.0.1:8000`** (atau `http://<IP-
 
 | Dokumen | File | Cakupan Isi |
 | --- | --- | --- |
-| **Product Requirements Document (PRD)** | **[`PRD.md`](https://www.google.com/search?q=./PRD.md)** | Ringkasan eksekutif, alur arsitektur sistem, spesifikasi fungsional, keamanan Sanctum, desain database MySQL, kontrak REST API, dan skenario pengujian **re:loved**. |
+| **Product Requirements Document (PRD)** | **[`PRD.md`](./PRD.md)** | Ringkasan eksekutif, alur arsitektur sistem, spesifikasi fungsional, keamanan Sanctum, desain database MySQL, kontrak REST API, dan skenario pengujian **re:loved**. |
 
 
 ```
