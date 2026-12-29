@@ -14,6 +14,7 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/products', [ProductController::class, 'index']);
 
+
 // Protected (Laravel Sanctum Token)
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
@@ -27,6 +28,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/shop/open', [ShopController::class, 'openShop']);
     Route::get('/shop/dashboard', [ShopController::class, 'myShopDashboard']);
     Route::post('/shop/products', [ShopController::class, 'storeProduct']);
+   
+    
 });
 
 Route::get('/stats', function () {

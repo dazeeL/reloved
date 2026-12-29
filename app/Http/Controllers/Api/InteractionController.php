@@ -53,23 +53,45 @@ class InteractionController extends Controller {
         return response()->json(['status' => 'success', 'data' => $offer]);
     }
 
-    public function checkout(Request $request) {
-        $userId =$request->user()->id;
-        $cartItems = Cart::with('product')->where('user_id',$userId)->get();
-        if ($cartItems->isEmpty()) return response()->json(['status' => 'error', 'message' => 'Keranjang kosong'], 400);
+       public function checkout(Request $request) {
+        $data = $request->validate([
+            'product_ids' => 'required|array|min:1',
+            'product_ids.*' => 'integer|distinct',
+            'recipient_name' => 'required|string|max:100',
+            'recipient_phone' => 'required|string|max:20',
+            'address' => 'required|string|max:500',
+            'city' => 'required|string|max:100',
+            'postal_code' => 'required|digits:5',
+            'shipping' => 'required|in:reguler,kilat,ambil',
+            'payment_method' => 'required|in:cod,non_tunai',
+        ]);
+        $userId = $request->user()->id;
 
-        foreach ($cartItems as$item) {
-            if ($item->product->status === 'available') {
+        return \DB::transaction(function () use ($data, $userId) {
+            $products = Product::whereIn('id', $data['product_ids'])
+                ->where('status', 'available')->lockForUpdate()->get();
+
+            if ($products->count() !== count($data['product_ids'])) {
+                return response()->json(['message' => 'Maaf, ada barang yang sudah habis.'], 409);
+            }
+
+            $nego = Cart::where('user_id', $userId)->pluck('agreed_price', 'product_id');
+            $ongkir = ['reguler' => 18000, 'kilat' => 32000, 'ambil' => 0][$data['shipping']];
+
+            foreach ($products->values() as $i => $product) {
                 Order::create([
                     'invoice_code' => 'INV-' . strtoupper(Str::random(8)),
                     'buyer_id' => $userId,
-                    'product_id' => $item->product_id,
-                    'total_paid' => $item->agreed_price,
+                    'product_id' => $product->id,
+                    'total_paid' => ($nego[$product->id] ?? $product->price) + ($i === 0 ? $ongkir : 0),
+                    'address' => "{$data['recipient_name']}, {$data['recipient_phone']}, {$data['address']}, {$data['city']} {$data['postal_code']}",
+                    'payment_method' => $data['payment_method'],
                 ]);
-                $item->product->update(['status' => 'sold']);
+                $product->update(['status' => 'sold']);
             }
-        }
-        Cart::where('user_id', $userId)->delete();
-        return response()->json(['status' => 'success', 'message' => 'Checkout berhasil!']);
+
+            Cart::where('user_id', $userId)->whereIn('product_id', $data['product_ids'])->delete();
+            return response()->json(['status' => 'success', 'message' => 'Checkout berhasil!'], 201);
+        });
     }
 }

@@ -463,27 +463,27 @@
             { id: 108, title: 'Buku Seni, Desain & Arsitektur Edisi Kolektor', category: 'Buku & ATK', condition_grade: 'Grade A+ (98%)', price: 240000, retail_price: 620000, city: 'YOGYAKARTA', status: 'available', seller: { shop_name: 'Pustaka Seken' }, image_path: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80' }
         ];
 
-        function renderAuthNav() {
-            const area = document.getElementById('navAuthArea');
-            if (currentUser) {
-                area.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <span class="bg-[#B77B86]/25 text-[#330D17] border border-[#B77B86]/45 text-xs font-bold px-3 py-1.5 rounded-lg">
-                            👤 ${currentUser.name}
-                        </span>
-                        <button onclick="logoutUser()" class="text-[11px] text-[#7E6C6A] hover:text-[#65112B] font-semibold px-2 py-1">
-                            Keluar
-                        </button>
-                    </div>
-                `;
-            } else {
-                area.innerHTML = `
-                    <button onclick="openAuthModal('login')" class="bg-brand-primary hover:bg-brand-dark text-[#FAF6F1] rounded-lg px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition">
-                        <span>👤</span> Masuk
-                    </button>
-                `;
-            }
-        }
+       function renderAuthNav() {
+    const area = document.getElementById('navAuthArea');
+    if (currentUser) {
+        area.innerHTML = `
+            <div class="flex items-center gap-2">
+                <a href="/profile" class="bg-[#B77B86]/25 hover:bg-[#B77B86]/40 text-[#330D17] border border-[#B77B86]/45 text-xs font-bold px-3 py-1.5 rounded-lg">
+                    👤 ${currentUser.name}
+                </a>
+                <button onclick="logoutUser()" class="text-[11px] text-[#7E6C6A] hover:text-[#65112B] font-semibold px-2 py-1">
+                    Keluar
+                </button>
+            </div>
+        `;
+    } else {
+        area.innerHTML = `
+            <button onclick="openAuthModal('login')" class="bg-brand-primary hover:bg-brand-dark text-[#FAF6F1] rounded-lg px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition">
+                <span>👤</span> Masuk
+            </button>
+        `;
+    }
+}
 
         function openAuthModal(mode = 'login') {
             switchAuthTab(mode);
@@ -843,5 +843,20 @@
     }
 }
     </script>
+
+    <script>
+cartItems = JSON.parse(localStorage.getItem('reloved_cart') || '[]');
+document.getElementById('cartCount').textContent = cartItems.length;
+
+window.addToCart = id => {
+    const item = allProducts.find(p => p.id === id);
+    if (!item) return;
+    if (!cartItems.some(c => c.id === id)) cartItems.push(item);
+    localStorage.setItem('reloved_cart', JSON.stringify(cartItems));
+    location.href = '/cart';
+};
+window.openCartModal = () => location.href = '/cart';
+</script>
+    @include('partials.filter')
 </body>
 </html>

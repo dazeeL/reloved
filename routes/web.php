@@ -20,3 +20,6 @@ Route::get('/cart', function () {
 Route::get('/store', function () {
     return view('store');    // Membuka resources/views/store.blade.php
 });
+
+Route::view('/cart', 'cart');
+Route::view('/profile', 'profile');
