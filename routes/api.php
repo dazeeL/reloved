@@ -2,6 +2,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\InteractionController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\ShopController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Product;
@@ -18,6 +19,8 @@ Route::get('/products', [ProductController::class, 'index']);
 // Protected (Laravel Sanctum Token)
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
+    Route::put('/profile', [ProfileController::class, 'update']);
+    Route::put('/password', [ProfileController::class, 'updatePassword']);
     Route::get('/wishlist', [InteractionController::class, 'getWishlist']);
     Route::post('/wishlist/{productId}', [InteractionController::class, 'toggleLove']);
     Route::get('/cart', [InteractionController::class, 'getCart']);

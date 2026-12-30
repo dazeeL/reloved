@@ -7,32 +7,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:14px/1.5 Inter,sans-serif;background:#F4EDE5;color:#330D17}
-a{color:inherit} h1,h2{font-family:'Playfair Display',serif}
-header{background:#330D17;color:#F4EDE5;padding:14px 24px;display:flex;justify-content:space-between}
-main{max-width:1040px;margin:32px auto;padding:0 16px;display:grid;grid-template-columns:270px 1fr;gap:32px;align-items:start}
-.tag{background:#65112B;color:#FAF6F1;border-radius:14px;padding:56px 22px 24px;text-align:center;position:relative;clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%)}
-.tag::before{content:"";position:absolute;top:18px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#F4EDE5}
-.foto{width:104px;height:104px;border-radius:50%;margin:0 auto 12px;background:#F4EDE5 center/cover;color:#65112B;display:grid;place-items:center;font:700 40px 'Playfair Display',serif;cursor:pointer;border:3px solid #B77B86}
-.tag small{color:#e9d3d6;display:block}
-.stat{display:flex;justify-content:space-between;border-top:1px dashed #B77B86;margin-top:18px;padding-top:14px}
-.stat b{display:block;font-size:20px}
-progress{width:100%;height:8px;accent-color:#B77B86;margin-top:16px}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav button{border:0;background:#e4d3cd;color:#65112B;padding:11px 18px;border-radius:12px 12px 0 0;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-nav button[aria-selected=true]{background:#FAF6F1;font-weight:700}
-.panel{background:#FAF6F1;border-radius:0 14px 14px 14px;padding:28px}
-.panel h2{font-size:22px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:block;font-weight:500;font-size:13px}
-.full{grid-column:1/-1}
-input,select,textarea{width:100%;margin-top:6px;padding:10px 0;border:0;border-bottom:2px solid #d9c0c4;background:transparent;font:inherit;color:inherit}
-input:focus,select:focus,textarea:focus{outline:0;border-color:#65112B}
-.btn{background:#65112B;color:#FAF6F1;border:0;border-radius:8px;padding:11px 22px;font:700 13px Inter,sans-serif;cursor:pointer;margin-top:22px;text-decoration:none;display:inline-block}
-.msg{margin-top:10px;font-size:13px}
-.kosong{border:2px dashed #d9c0c4;border-radius:12px;padding:32px;text-align:center}
+:root{--wine:#330D17;--berry:#65112B;--rose:#B77B86;--cream:#F4EDE5;--paper:#FAF6F1;--muted:#7E6C6A;--line:#eadbd6}
+body{font:14px/1.55 Inter,sans-serif;background:var(--cream);color:var(--wine)}
+a{color:inherit;text-decoration:none}h1,h2{font-family:'Playfair Display',serif}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:15px max(24px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header a{font-size:12px;font-weight:700;color:var(--berry)}header strong{font-size:18px;letter-spacing:-.04em}
+main{max-width:1100px;margin:34px auto;padding:0 20px 60px;display:grid;grid-template-columns:290px 1fr;gap:28px;align-items:start}
+.tag{background:var(--wine);color:var(--paper);border-radius:24px;padding:26px 22px;text-align:center;position:sticky;top:90px;box-shadow:0 16px 36px #330d171c}
+.foto{width:106px;height:106px;border-radius:50%;margin:0 auto 15px;background:var(--cream) center/cover;color:var(--berry);display:grid;place-items:center;font:700 40px 'Playfair Display',serif;cursor:pointer;border:4px solid #b77b8680;overflow:hidden}
+.tag small{color:#e9d3d6;display:block}.tag h1{font-size:23px;line-height:1.2;margin-bottom:4px;overflow-wrap:anywhere}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-top:1px solid #ffffff25;margin-top:22px;padding-top:18px}
+.stat b{display:block;font-size:20px;color:#f5c8b8}.stat small{font-size:10px}
+progress{width:100%;height:8px;accent-color:var(--rose);margin-top:22px}.tag #lengkapTeks{margin-top:5px;font-size:11px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+nav button{border:1px solid #d9c5c1;background:#f8f0eb;color:var(--berry);padding:10px 15px;border-radius:999px;font:600 12px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:.2s}
+nav button:hover{border-color:var(--berry)}nav button[aria-selected=true]{background:var(--berry);border-color:var(--berry);color:var(--paper);box-shadow:0 5px 12px #65112b25}
+.panel{background:var(--paper);border:1px solid #eadbd6;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 12px 30px #330d170b;min-height:420px}
+.panel h2{font-size:25px;margin-bottom:6px}.intro{font-size:12px;color:var(--muted);margin-bottom:23px;max-width:560px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.grid label{display:block;font-weight:650;font-size:12px;color:var(--wine)}.full{grid-column:1/-1}
+input,select,textarea{width:100%;margin-top:7px;padding:12px 13px;border:1px solid #e2cfca;border-radius:12px;background:#fffdfa;font:inherit;font-size:13px;color:var(--wine);transition:.18s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--berry);box-shadow:0 0 0 3px #65112b12}input::placeholder,textarea::placeholder{color:#aa9793}
+.btn{background:var(--berry);color:var(--paper);border:0;border-radius:12px;padding:12px 20px;font:700 13px Inter,sans-serif;cursor:pointer;margin-top:22px;text-decoration:none;display:inline-block;transition:.2s}
+.btn:hover{background:var(--wine);transform:translateY(-1px)}.msg{margin-top:12px;font-size:12px;color:var(--berry);min-height:18px}
+.hint{grid-column:1/-1;background:#f3e7e1;border:1px solid #e8d4cb;border-radius:13px;padding:13px 15px;color:#705b59;font-size:11px}
+.kosong{border:1px dashed #d9c0c4;border-radius:16px;padding:34px 22px;text-align:center;color:var(--muted);background:#fffdfa}
 [hidden]{display:none!important}
-@media(max-width:760px){main{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:760px){header{padding:13px 18px}main{grid-template-columns:1fr;margin:18px auto;gap:18px;padding:0 14px 40px}.tag{position:relative;top:auto;padding:20px}.foto{width:78px;height:78px;font-size:30px}.stat{max-width:330px;margin:17px auto 0}.panel{min-height:0}.grid{grid-template-columns:1fr}.full,.hint{grid-column:auto}nav{margin:0 -2px}}
 </style>
 </head>
 <body>
@@ -92,10 +92,13 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#65112B}
         <form id="bayar" data-url="/api/profile" hidden>
             <h2>Rekening pencairan</h2>
             <div class="grid">
-                <label>Bank atau e-wallet<select name="bank_name"><option value="">Pilih</option><option>BCA</option><option>BNI</option><option>BRI</option><option>Mandiri</option><option>BSI</option><option>DANA</option><option>GoPay</option><option>OVO</option></select></label>
-                <label>Nomor rekening<input name="bank_account" inputmode="numeric"></label>
+                <p class="intro full">Atur rekening pencairan hasil penjualan dan metode yang dapat digunakan pembeli.</p>
+                <label>Bank atau e-wallet<select name="bank_name" id="paymentProvider"><option value="">Pilih penyedia</option><optgroup label="Bank"><option>BCA</option><option>BNI</option><option>BRI</option><option>Mandiri</option><option>BSI</option><option>BTN</option><option>CIMB Niaga</option><option>Danamon</option><option>Permata</option><option>Bank Jago</option></optgroup><optgroup label="E-wallet"><option>DANA</option><option>GoPay</option><option>OVO</option><option>ShopeePay</option><option>LinkAja</option></optgroup></select></label>
+                <label id="accountLabel">Nomor rekening (16 digit)<input name="bank_account" id="bankAccount" inputmode="numeric" autocomplete="off" minlength="16" maxlength="16" pattern="[0-9]{16}" placeholder="Masukkan tepat 16 digit" required></label>
+                <p class="hint" id="accountHint">Untuk bank, masukkan tepat 16 angka tanpa spasi atau tanda baca.</p>
                 <label class="full">Nama pemilik rekening<input name="bank_holder"></label>
                 <label class="full">Metode yang diterima toko<select name="payment_method"><option value="cod,non_tunai">COD dan non tunai</option><option value="cod">COD saja</option><option value="non_tunai">Non tunai saja</option></select></label>
+                <p class="hint">Pembeli dapat memilih DANA, GoPay, OVO, ShopeePay, LinkAja, kartu Visa, Mastercard, JCB, American Express, atau virtual account bank saat checkout non-tunai.</p>
             </div>
             <button class="btn">Simpan rekening</button><p class="msg" role="status"></p>
         </form>
@@ -137,6 +140,26 @@ function tampil() {
 fields.forEach(f => { if (user[f.name]) f.value = user[f.name]; });
 tampil();
 
+const accountInput = $('bankAccount');
+const providerInput = $('paymentProvider');
+function setAccountRule() {
+    const isWallet = ['DANA', 'GoPay', 'OVO', 'ShopeePay', 'LinkAja'].includes(providerInput.value);
+    $('accountLabel').firstChild.textContent = isWallet ? 'Nomor HP e-wallet (10–13 digit)' : 'Nomor rekening (16 digit)';
+    $('accountHint').textContent = isWallet
+        ? 'Gunakan nomor HP yang terdaftar pada e-wallet, 10 sampai 13 angka.'
+        : 'Untuk bank, masukkan tepat 16 angka tanpa spasi atau tanda baca.';
+    accountInput.minLength = isWallet ? 10 : 16;
+    accountInput.maxLength = isWallet ? 13 : 16;
+    accountInput.pattern = isWallet ? '[0-9]{10,13}' : '[0-9]{16}';
+    accountInput.placeholder = isWallet ? 'Contoh: 081234567890' : 'Masukkan tepat 16 digit';
+    accountInput.setCustomValidity('');
+}
+providerInput.addEventListener('change', setAccountRule);
+accountInput.addEventListener('input', () => {
+    accountInput.value = accountInput.value.replace(/\D/g, '').slice(0, accountInput.maxLength);
+});
+setAccountRule();
+
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
     document.querySelectorAll('nav button').forEach(x => {
         x.setAttribute('aria-selected', x === b);
@@ -153,6 +176,7 @@ $('fileFoto').onchange = e => {
 
 document.querySelectorAll('form').forEach(form => form.onsubmit = async e => {
     e.preventDefault();
+    if (!form.reportValidity()) return;
     const msg = form.querySelector('.msg');
     const body = new FormData(form);
     body.append('_method', 'PUT');
@@ -165,7 +189,10 @@ document.querySelectorAll('form').forEach(form => form.onsubmit = async e => {
             headers: { Accept: 'application/json', Authorization: 'Bearer ' + localStorage.getItem('reloved_token') }
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.message || `Gagal menyimpan (kode ${res.status}).`);
+        if (!res.ok) {
+            const validationMessage = data.errors ? Object.values(data.errors).flat().join(' ') : '';
+            throw new Error(validationMessage || data.message || `Gagal menyimpan (kode ${res.status}).`);
+        }
         if (form.id === 'aman') form.reset();
         else {
             user = { ...user, ...Object.fromEntries(new FormData(form)), ...data.user };
@@ -177,6 +204,18 @@ document.querySelectorAll('form').forEach(form => form.onsubmit = async e => {
         msg.textContent = err.message;
     }
 });
+
+fetch('/api/me', { headers: { Accept: 'application/json', Authorization: 'Bearer ' + localStorage.getItem('reloved_token') } })
+    .then(res => res.ok ? res.json() : null)
+    .then(remoteUser => {
+        if (!remoteUser) return;
+        user = remoteUser;
+        localStorage.setItem('reloved_user', JSON.stringify(user));
+        fields.forEach(field => { field.value = user[field.name] ?? ''; });
+        tampil();
+        setAccountRule();
+    })
+    .catch(() => {});
 
 fetch('/api/orders', { headers: { Accept: 'application/json', Authorization: 'Bearer ' + localStorage.getItem('reloved_token') } })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })

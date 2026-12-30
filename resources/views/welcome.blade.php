@@ -83,7 +83,7 @@
 
             <!-- Action Buttons -->
             <div class="flex items-center gap-2.5">
-                <button onclick="alert('Wishlist aktif: ' + wishIds.size + ' barang disukai')" class="flex items-center gap-1.5 border border-[#B77B86]/45 bg-[#FAF6F1] rounded-lg px-3 py-1.5 text-xs font-medium text-[#330D17] hover:bg-white">
+                <button onclick="openWishlistModal()" aria-label="Buka daftar disukai" class="flex items-center gap-1.5 border border-[#B77B86]/45 bg-[#FAF6F1] rounded-lg px-3 py-1.5 text-xs font-medium text-[#330D17] hover:bg-white transition">
                     <span class="text-[#65112B]">♡</span> <span id="wishCount">0</span>
                 </button>
                 <button onclick="openCartModal()" class="flex items-center gap-1.5 border border-[#B77B86]/45 bg-[#FAF6F1] rounded-lg px-3 py-1.5 text-xs font-medium text-[#330D17] hover:bg-white">
@@ -387,6 +387,21 @@
         </div>
     </div>
 
+    <!-- Modal Wishlist -->
+    <div id="wishlistModal" onclick="if(event.target === this) closeWishlistModal()" class="fixed inset-0 bg-[#330D17]/65 hidden items-center justify-center z-50 p-4 backdrop-blur-[2px]">
+        <section role="dialog" aria-modal="true" aria-labelledby="wishlistTitle" class="bg-[#FAF6F1] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden border border-[#B77B86]/45 shadow-2xl flex flex-col">
+            <header class="px-5 sm:px-7 py-5 border-b border-[#B77B86]/30 flex items-start justify-between gap-4 bg-white/60">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#7E6C6A]">Koleksi pilihanmu</p>
+                    <h2 id="wishlistTitle" class="font-serif-title text-2xl font-bold text-[#330D17] mt-1">Barang Disukai <span id="wishlistModalCount" class="text-base font-semibold text-[#7E6C6A]"></span></h2>
+                    <p class="text-xs text-[#7E6C6A] mt-1">Simpan barang yang menarik dan temukan kembali kapan saja.</p>
+                </div>
+                <button onclick="closeWishlistModal()" aria-label="Tutup wishlist" class="w-9 h-9 rounded-full border border-[#B77B86]/40 bg-white text-[#7E6C6A] hover:text-[#330D17] hover:bg-[#F4EDE5] transition">✕</button>
+            </header>
+            <div id="wishlistList" class="p-5 sm:p-7 overflow-y-auto flex-1"></div>
+        </section>
+    </div>
+
     <!-- Modal Detail Produk (Muncul saat kartu produk diklik) -->
     <div id="productDetailModal" onclick="if(event.target === this) closeProductDetail()" class="fixed inset-0 bg-[#330D17]/65 hidden items-center justify-center z-50 p-4 backdrop-blur-[2px]">
         <div class="bg-[#FAF6F1] rounded-3xl max-w-2xl w-full overflow-hidden border border-[#B77B86]/45 shadow-2xl grid grid-cols-1 md:grid-cols-2">
@@ -449,7 +464,7 @@
         let allProducts = [];
         let selectedCategory = 'Semua';
         let cartItems = [];
-        let wishIds = new Set();
+        let wishIds = new Set((JSON.parse(localStorage.getItem('reloved_wishlist') || '[]') || []).map(Number));
         let currentUser = JSON.parse(localStorage.getItem('reloved_user') || 'null');
 
         const demoFallback = [
@@ -617,6 +632,7 @@
                 allProducts = demoFallback;
             }
             applyFilters();
+            if (document.getElementById('wishlistModal').classList.contains('flex')) renderWishlist();
         }
 
         function filterCategory(cat) {
@@ -742,13 +758,57 @@
             document.getElementById('productDetailModal').classList.replace('hidden', 'flex');
         }
 
+        function renderWishlist() {
+            const list = document.getElementById('wishlistList');
+            const items = allProducts.filter(item => wishIds.has(Number(item.id)));
+            document.getElementById('wishlistModalCount').textContent = `(${items.length})`;
+            if (!items.length) {
+                list.innerHTML = `<div class="min-h-64 flex flex-col items-center justify-center text-center px-5">
+                    <div class="w-16 h-16 rounded-2xl bg-[#B77B86]/15 text-[#65112B] flex items-center justify-center text-3xl mb-4">♡</div>
+                    <h3 class="font-serif-title text-xl font-bold text-[#330D17]">Belum ada barang disukai</h3>
+                    <p class="text-sm text-[#7E6C6A] mt-2 max-w-sm">Tekan ikon hati pada barang yang kamu suka. Pilihanmu akan terkumpul di sini.</p>
+                    <button onclick="closeWishlistModal(); document.getElementById('katalog-terbaru').scrollIntoView({behavior:'smooth'})" class="mt-5 bg-[#65112B] hover:bg-[#330D17] text-[#FAF6F1] px-5 py-2.5 rounded-xl text-xs font-bold transition">Jelajahi katalog</button>
+                </div>`;
+                return;
+            }
+            list.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${items.map(item => {
+                const sellerName = (item.seller && (item.seller.shop_name || item.seller.name)) || 'Curated Seller';
+                const image = item.image_path || item.image_url || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80';
+                const title = item.title || item.name || 'Barang preloved';
+                return `<article class="group bg-white border border-[#B77B86]/30 rounded-2xl overflow-hidden flex min-h-36 shadow-sm hover:shadow-md transition">
+                    <button onclick="closeWishlistModal(); openProductDetail(${Number(item.id)})" class="w-32 sm:w-40 shrink-0 bg-[#F4EDE5] overflow-hidden" aria-label="Lihat detail ${title}">
+                        <img src="${image}" alt="${title}" class="w-full h-full min-h-36 object-cover group-hover:scale-105 transition duration-300">
+                    </button>
+                    <div class="p-4 flex flex-col justify-between min-w-0 flex-1">
+                        <div>
+                            <div class="flex justify-between items-start gap-2"><span class="text-[9px] font-bold tracking-wider text-[#7E6C6A] uppercase">${item.category || 'PRELOVED'}</span><button onclick="toggleWish(${Number(item.id)}); renderWishlist()" class="text-[#65112B] hover:text-[#330D17] text-xs font-semibold" aria-label="Hapus ${title} dari wishlist">Hapus ♥</button></div>
+                            <button onclick="closeWishlistModal(); openProductDetail(${Number(item.id)})" class="block text-left font-bold text-sm text-[#330D17] hover:text-[#65112B] mt-1 line-clamp-2">${title}</button>
+                            <p class="text-[11px] text-[#7E6C6A] mt-1 truncate">${sellerName}${item.city ? ` · ${item.city}` : ''}</p>
+                        </div>
+                        <div class="flex items-end justify-between gap-2 mt-3"><span class="font-extrabold text-sm text-[#65112B]">${formatRupiah(item.price)}</span><button onclick="closeWishlistModal(); addToCart(${Number(item.id)})" class="bg-[#65112B] hover:bg-[#330D17] text-white text-[10px] font-bold px-3 py-2 rounded-lg transition">Tambah ke keranjang</button></div>
+                    </div>
+                </article>`;
+            }).join('')}</div>`;
+        }
+
+        function openWishlistModal() {
+            renderWishlist();
+            document.getElementById('wishlistModal').classList.replace('hidden', 'flex');
+        }
+
+        function closeWishlistModal() {
+            document.getElementById('wishlistModal').classList.replace('flex', 'hidden');
+        }
+
         function closeProductDetail() {
             document.getElementById('productDetailModal').classList.replace('flex', 'hidden');
         }
 
         function toggleWish(id) {
+            id = Number(id);
             if (wishIds.has(id)) wishIds.delete(id);
             else wishIds.add(id);
+            localStorage.setItem('reloved_wishlist', JSON.stringify([...wishIds]));
             document.getElementById('wishCount').textContent = wishIds.size;
             applyFilters();
         }
@@ -822,6 +882,7 @@
             }
         }
 
+        document.getElementById('wishCount').textContent = wishIds.size;
         renderAuthNav();
         loadProducts();
         loadStats();

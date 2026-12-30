@@ -25,8 +25,25 @@ class User extends Authenticatable
         'city',
         'is_seller',
         'shop_name',
+        'shop_description',
         'shop_bank',
         'shop_account_number',
+        'username',
+        'phone',
+        'birth_date',
+        'gender',
+        'bio',
+        'recipient_name',
+        'recipient_phone',
+        'province',
+        'district',
+        'postal_code',
+        'address',
+        'bank_name',
+        'bank_account',
+        'bank_holder',
+        'payment_method',
+        'photo_url',
     ];
 
     /**
@@ -50,6 +67,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_seller' => 'boolean',
+            'birth_date' => 'date',
         ];
     }
 }

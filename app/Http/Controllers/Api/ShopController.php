@@ -23,6 +23,7 @@ class ShopController extends Controller
         $user->update([
             'is_seller' => true,
             'shop_name' => $data['shop_name'],
+            'shop_description' => $data['description'] ?? null,
             'city' => $data['city'],
             'shop_bank' => $data['shop_bank'] ?? 'BCA',
             'shop_account_number' => $data['shop_account_number'] ?? '0000000000',

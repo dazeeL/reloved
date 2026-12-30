@@ -120,6 +120,17 @@ a.pil:active,button.pil:active,.utama:not(:disabled):active{transform:none;box-s
                     <option value="non_tunai">Non tunai</option>
                     <option value="cod">COD</option>
                 </select></label>
+                <label class="dua" id="pilihKanalWrap">Metode non tunai<select id="kanal">
+                    <optgroup label="E-wallet">
+                        <option value="dana">DANA</option><option value="gopay">GoPay</option><option value="ovo">OVO</option><option value="shopeepay">ShopeePay</option><option value="linkaja">LinkAja</option>
+                    </optgroup>
+                    <optgroup label="Kartu">
+                        <option value="visa">Visa</option><option value="mastercard">Mastercard</option><option value="jcb">JCB</option><option value="amex">American Express</option>
+                    </optgroup>
+                    <optgroup label="Virtual account">
+                        <option value="va_bca">BCA Virtual Account</option><option value="va_bni">BNI Virtual Account</option><option value="va_bri">BRI Virtual Account</option><option value="va_mandiri">Mandiri Virtual Account</option>
+                    </optgroup>
+                </select></label>
             </div>
             <div class="baris" style="margin-top:12px"><span>Subtotal</span><span id="sub"></span></div>
             <div class="baris"><span>Ongkir</span><span id="ongkir"></span></div>
@@ -194,6 +205,7 @@ function hitung() {
     const opsi = [...$('bayar').options];
     opsi.forEach(o => o.disabled = !items.every(i => (i.payment_method || 'cod,non_tunai').split(',').includes(o.value)));
     if ($('bayar').selectedOptions[0]?.disabled) $('bayar').value = opsi.find(o => !o.disabled)?.value || '';
+    $('pilihKanalWrap').hidden = $('bayar').value !== 'non_tunai';
     $('sub').textContent = rp(subtotal);
     $('ongkir').textContent = rp(ongkir);
     $('total').textContent = rp(subtotal + ongkir);
@@ -201,6 +213,7 @@ function hitung() {
     $('msg').textContent = alamat ? '' : 'Simpan alamat dulu untuk lanjut checkout.';
 }
 $('kurir').onchange = hitung;
+$('bayar').onchange = hitung;
 
 $('btn').onclick = async () => {
     if (!user) { $('msg').textContent = 'Masuk dulu di halaman utama untuk checkout.'; return; }
@@ -211,12 +224,14 @@ $('btn').onclick = async () => {
         const res = await fetch('/api/checkout', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: 'Bearer ' + localStorage.getItem('reloved_token') },
-            body: JSON.stringify({ ...alamat, shipping: $('kurir').value, payment_method: $('bayar').value, product_ids: ids })
+            body: JSON.stringify({ ...alamat, shipping: $('kurir').value, payment_method: $('bayar').value, payment_channel: $('bayar').value === 'non_tunai' ? $('kanal').value : null, product_ids: ids })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.message || `Pesanan gagal (kode ${res.status}).`);
         cart = cart.filter(i => !ids.includes(i.id));
         tulis('reloved_cart', cart);
+        const wishlist = baca('reloved_wishlist', []).map(Number).filter(id => !ids.map(Number).includes(id));
+        tulis('reloved_wishlist', wishlist);
         render();
         location.href = '/profile#pesanan';
     } catch (err) {
@@ -240,4 +255,4 @@ fetch('/api/products', { headers: { Accept: 'application/json' } })
     .catch(() => {});
 </script>
 </body>
-</html> 
+</html>

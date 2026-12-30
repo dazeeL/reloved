@@ -75,6 +75,7 @@ class InteractionController extends Controller {
             'postal_code' => 'required|digits:5',
             'shipping' => 'required|in:reguler,kilat,ambil',
             'payment_method' => 'required|in:cod,non_tunai',
+            'payment_channel' => 'required_if:payment_method,non_tunai|nullable|in:dana,gopay,ovo,shopeepay,linkaja,visa,mastercard,jcb,amex,va_bca,va_bni,va_bri,va_mandiri',
         ]);
         $userId = $request->user()->id;
         
@@ -98,6 +99,7 @@ class InteractionController extends Controller {
                     'total_paid' => ($nego[$product->id] ?? $product->price) + ($i === 0 ? $ongkir : 0),
                     'address' => "{$data['recipient_name']}, {$data['recipient_phone']}, {$data['address']}, {$data['city']} {$data['postal_code']}",
                     'payment_method' => $data['payment_method'],
+                    'payment_channel' => $data['payment_method'] === 'non_tunai' ? $data['payment_channel'] : null,
                 ]);
                 $product->update(['status' => 'sold']);
             }

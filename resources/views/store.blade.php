@@ -131,8 +131,6 @@
                 </div>
 
                 <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                   
-
                     <button type="submit" id="btnOpenShop"
                         class="inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-dark text-[#fed7b8] font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-sm transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -141,6 +139,7 @@
                         <span>Aktifkan Toko Saya</span>
                     </button>
                 </div>
+                <p id="shopFormMessage" class="hidden rounded-xl px-4 py-3 text-xs font-semibold" role="status" aria-live="polite"></p>
             </form>
         </div>
 
@@ -425,7 +424,7 @@
 
     <script>
         const token = localStorage.getItem('reloved_token');
-        const user = JSON.parse(localStorage.getItem('reloved_user') || 'null');
+        let user = JSON.parse(localStorage.getItem('reloved_user') || 'null');
         let currentShop = null;
         let selectedImageBase64OrUrl = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80';
 
@@ -506,7 +505,8 @@
 
                 document.getElementById('loadingBox').classList.add('hidden');
 
-                const shop = data.shop || data.data?.shop || (data.id ? data : null);
+                const account = data.user || data.data?.user || null;
+                const shop = data.shop || data.data?.shop || (account?.is_seller ? account : null) || (data.id ? data : null);
                 const products = data.products || data.data?.products || shop?.products || [];
 
                 if (!res.ok || !shop) {
@@ -515,11 +515,15 @@
                 }
 
                 currentShop = shop;
+                if (account) {
+                    localStorage.setItem('reloved_user', JSON.stringify(account));
+                    document.getElementById('sellerBadge').textContent = '👤 ' + (account.name || user.name);
+                }
                 document.getElementById('openShopSection').classList.add('hidden');
                 document.getElementById('dashboardSection').classList.remove('hidden');
 
                 document.getElementById('displayShopName').textContent = shop.shop_name || shop.name || `Ruang Kurasi ${user.name}`;
-                document.getElementById('displayShopDesc').textContent = shop.description || 'Menjual barang rawatan pribadi lintas kategori.';
+                document.getElementById('displayShopDesc').textContent = shop.shop_description || shop.description || 'Etalase preloved pilihanmu siap menerima barang baru.';
                 document.getElementById('displayShopCity').textContent = '📍 ' + (shop.city || 'Bandung');
 
                 const totalValue = products.reduce((sum, item) => sum + Number(item.price || 0), 0);
@@ -564,9 +568,13 @@
         document.getElementById('openShopForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('btnOpenShop');
+            const message = document.getElementById('shopFormMessage');
             const originalHTML = btn.innerHTML;
             btn.disabled = true;
             btn.textContent = 'Mengaktifkan Toko...';
+            message.className = 'rounded-xl px-4 py-3 text-xs font-semibold bg-[#FFF5ED] text-[#7a4b47]';
+            message.textContent = 'Sedang menyiapkan etalase tokomu...';
+            message.classList.remove('hidden');
 
             try {
                 const res = await fetch('/api/shop/open', {
@@ -579,13 +587,24 @@
                         description: document.getElementById('shopDesc').value
                     })
                 });
+                const data = await res.json().catch(() => ({}));
 
-                if (res.ok) {
-                    await loadShopDashboard();
-                } else {
-                    const err = await res.json();
-                    alert(err.message || 'Gagal mendaftarkan toko.');
+                if (!res.ok) {
+                    const validationMessage = data.errors ? Object.values(data.errors).flat().join(' ') : '';
+                    throw new Error(validationMessage || data.message || `Aktivasi gagal (kode ${res.status}).`);
                 }
+                if (data.user) {
+                    localStorage.setItem('reloved_user', JSON.stringify(data.user));
+                    user = data.user;
+                }
+                message.textContent = 'Toko berhasil diaktifkan. Membuka dashboard...';
+                await loadShopDashboard();
+                if (!document.getElementById('dashboardSection').classList.contains('hidden')) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } catch (err) {
+                message.className = 'rounded-xl px-4 py-3 text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200';
+                message.textContent = err.message || 'Tidak dapat mengaktifkan toko. Coba lagi.';
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = originalHTML;
