@@ -177,6 +177,22 @@ document.querySelectorAll('form').forEach(form => form.onsubmit = async e => {
         msg.textContent = err.message;
     }
 });
+
+fetch('/api/orders', { headers: { Accept: 'application/json', Authorization: 'Bearer ' + localStorage.getItem('reloved_token') } })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(({ data }) => {
+        $('sBeli').textContent = data.length;
+        if (!data.length) return;
+        document.querySelector('#pesanan .kosong').replaceChildren(...data.map(o => {
+            const p = document.createElement('p');
+            p.style.cssText = 'text-align:left;padding:10px 0;border-bottom:1px dashed #B77B86';
+            p.textContent = `${o.invoice_code} · ${o.product?.title ?? 'Produk'} · Rp ${Number(o.total_paid).toLocaleString('id-ID')} · ${o.status ?? 'pending'}`;
+            return p;
+        }));
+    })
+    .catch(e => document.querySelector('#pesanan .kosong p').textContent = `Gagal memuat pesanan (${e.message}). Coba login ulang.`);
+
+if (location.hash === '#pesanan') document.querySelector('[data-tab="pesanan"]').click();
 </script>
 </body>
 </html>

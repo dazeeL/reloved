@@ -38,6 +38,15 @@ class InteractionController extends Controller {
         return response()->json(['status' => 'success', 'data' => Cart::with('product.seller')->where('user_id', $request->user()->id)->get()]);
     }
 
+    public function myOrders(Request $request) {
+        $orders = Order::with('product:id,title,image_path')
+            ->where('buyer_id', $request->user()->id)
+            ->latest()
+            ->get();
+
+        return response()->json(['status' => 'success', 'data' => $orders]);
+    }
+
     public function removeCart(Request $request,$id) {
         Cart::where('user_id', $request->user()->id)->where('id',$id)->delete();
         return response()->json(['status' => 'success']);
@@ -68,6 +77,7 @@ class InteractionController extends Controller {
             'payment_method' => 'required|in:cod,non_tunai',
         ]);
         $userId = $request->user()->id;
+        
 
         return \DB::transaction(function () use ($data, $userId) {
             $products = Product::whereIn('id', $data['product_ids'])

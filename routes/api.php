@@ -28,7 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/shop/open', [ShopController::class, 'openShop']);
     Route::get('/shop/dashboard', [ShopController::class, 'myShopDashboard']);
     Route::post('/shop/products', [ShopController::class, 'storeProduct']);
-   
+    Route::get('/orders', [InteractionController::class, 'myOrders']);
     
 });
 

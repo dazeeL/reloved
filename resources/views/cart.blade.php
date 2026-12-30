@@ -218,7 +218,7 @@ $('btn').onclick = async () => {
         cart = cart.filter(i => !ids.includes(i.id));
         tulis('reloved_cart', cart);
         render();
-        $('msg').textContent = 'Pesanan berhasil dibuat.';
+        location.href = '/profile#pesanan';
     } catch (err) {
         hitung();
         $('msg').textContent = err.message;
