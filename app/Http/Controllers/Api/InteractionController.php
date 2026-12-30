@@ -44,7 +44,9 @@ class InteractionController extends Controller {
     }
 
     public function sendOffer(Request $request,$productId) {
-        $request->validate(['offer_price' => 'required\vert{}numeric\vert{}min:1000']);$offer = Offer::create([
+        $request->validate(['offer_price' => 'required|numeric|min:1000']);
+        Product::findOrFail($productId);
+        $offer = Offer::create([
             'product_id' => $productId,
             'buyer_id' => $request->user()->id,
             'offer_price' => $request->offer_price,

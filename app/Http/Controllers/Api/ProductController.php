@@ -14,7 +14,7 @@ class ProductController extends Controller {
             $query->where('condition_grade',$request->condition);
         }
         if ($request->filled('search')) {$query->where(function ($q) use ($request) {
-                $q->where('title', 'like', "\%{$request->search}%")
+                $q->where('title', 'like', "%{$request->search}%")
                   ->orWhere('city', 'like', "%{$request->search}%");
             });
         }
